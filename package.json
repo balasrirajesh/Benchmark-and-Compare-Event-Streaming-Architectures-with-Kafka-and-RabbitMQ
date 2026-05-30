@@ -1,0 +1,21 @@
+{
+  "name": "benchmark-and-compare-event-streaming-architectures-with-kafka-and-rabbitmq",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "producer": "node src/producer.js",
+    "inventory-consumer": "node src/inventory-consumer.js",
+    "notification-consumer": "node src/notification-consumer.js",
+    "analytics-consumer": "node src/analytics-consumer.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "amqplib": "^2.0.1",
+    "dotenv": "^17.4.2",
+    "kafkajs": "^2.2.4"
+  }
+}
