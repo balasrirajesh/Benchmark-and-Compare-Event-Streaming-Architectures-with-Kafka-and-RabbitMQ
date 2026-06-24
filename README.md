@@ -73,14 +73,17 @@ node src/kafka-throughput-test.js 10240
 
 ### Resetting Kafka Consumer Offsets
 ```bash
+# Default (no args): rewinds analytics-cg by 100 messages
+./scripts/reset-offset.sh
+
 # Replay all messages from the beginning
-./scripts/reset-offset.sh analytics-consumer-group orders --to-earliest
+./scripts/reset-offset.sh analytics-cg orders --to-earliest
 
 # Skip all backlog
-./scripts/reset-offset.sh inventory-consumer-group orders --to-latest
+./scripts/reset-offset.sh inventory-cg orders --to-latest
 
 # Rewind by 100 messages
-./scripts/reset-offset.sh notification-consumer-group orders --shift-by -100
+./scripts/reset-offset.sh notification-cg orders --shift-by -100
 ```
 
 ## 📊 4. Benchmark Results
@@ -117,11 +120,11 @@ Message count: **5,000 messages** per run. Each size tested 3× — median repor
 
 ## 🔄 5. Offline Consumer Experiment
 
-**Protocol**: Stop the `notification-consumer`, send 1,000 messages, wait 60 seconds, restart.
+**Protocol**: Stop the `notification-consumer` (`notification-cg`), send 1,000 messages, wait 60 seconds, restart.
 
 | Measurement | Apache Kafka | RabbitMQ |
 | :--- | ---: | ---: |
-| **Messages backlogged** | 1,000 (in partition log) | 1,000 (in `notification-consumer-queue`) |
+| **Messages backlogged** | 1,000 (in partition log — `notification-cg` lag) | 1,000 (in `notification-consumer-queue`) |
 | **Catch-up time** | ~3.2 sec | ~6.8 sec |
 | **Message loss on restart** | None (offset rewound automatically) | None (messages persisted in durable queue) |
 

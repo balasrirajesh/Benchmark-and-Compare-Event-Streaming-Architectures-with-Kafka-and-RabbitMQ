@@ -26,7 +26,7 @@ function printLatencyReport(label, samples) {
 async function run() {
   // --- Kafka Setup ---
   const kafka = new Kafka({ clientId: SERVICE_NAME, brokers: config.kafka.brokers });
-  const kafkaConsumer = kafka.consumer({ groupId: `${SERVICE_NAME}-group` });
+  const kafkaConsumer = kafka.consumer({ groupId: 'inventory-cg' });
   await kafkaConsumer.connect();
   await kafkaConsumer.subscribe({ topic: config.kafka.topic, fromBeginning: true });
 
