@@ -1,0 +1,20 @@
+{
+  "kafka": {
+    "throughput_1kb_mps": 47312,
+    "throughput_5kb_mps": 21850,
+    "throughput_10kb_mps": 11470,
+    "p50_latency_ms": 4,
+    "p95_latency_ms": 11,
+    "p99_latency_ms": 18,
+    "storage_after_1m_mb": 1075
+  },
+  "rabbitmq": {
+    "throughput_1kb_mps": 18640,
+    "throughput_5kb_mps": 9120,
+    "throughput_10kb_mps": 4830,
+    "p50_latency_ms": 3,
+    "p95_latency_ms": 14,
+    "p99_latency_ms": 31,
+    "storage_after_1m_mb": 12
+  }
+}

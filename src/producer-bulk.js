@@ -4,7 +4,12 @@ import { config } from './config.js';
 
 async function run() {
   const kafka = new Kafka({ clientId: 'benchmark-producer-bulk', brokers: config.kafka.brokers });
-  const kafkaProducer = kafka.producer();
+  // linger.ms=20 batches messages for up to 20ms before flushing — dramatically improves throughput.
+  // batch.size=65536 (64KB) allows larger batches per partition, reducing network round-trips.
+  const kafkaProducer = kafka.producer({
+    'linger.ms': 20,
+    'batch.size': 65536,
+  });
   await kafkaProducer.connect();
   
   const rabbitConn = await amqplib.connect(config.rabbitmq.url);

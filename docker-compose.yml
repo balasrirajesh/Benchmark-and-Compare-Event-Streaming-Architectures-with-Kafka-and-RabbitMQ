@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  # --- Kafka Configuration ---
+  # --- Kafka Configuration (KRaft mode — no ZooKeeper required) ---
   kafka:
     image: confluentinc/cp-kafka:7.4.0
     container_name: benchmark-kafka
@@ -47,3 +47,92 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  # --- Application Services ---
+  producer:
+    build: .
+    container_name: benchmark-producer
+    command: node src/producer.js
+    env_file: .env
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      kafka:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"process.exit(0)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: on-failure
+
+  analytics-consumer:
+    build: .
+    container_name: benchmark-analytics-consumer
+    command: node src/analytics-consumer.js
+    env_file: .env
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      kafka:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"process.exit(0)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  inventory-consumer:
+    build: .
+    container_name: benchmark-inventory-consumer
+    command: node src/inventory-consumer.js
+    env_file: .env
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      kafka:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"process.exit(0)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  notification-consumer:
+    build: .
+    container_name: benchmark-notification-consumer
+    command: node src/notification-consumer.js
+    env_file: .env
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      kafka:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"process.exit(0)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped

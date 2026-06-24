@@ -5,9 +5,14 @@
   "main": "index.js",
   "scripts": {
     "producer": "node src/producer.js",
+    "producer:bulk": "node src/producer-bulk.js",
+    "consumer:kafka": "node src/consumer-kafka.js",
+    "consumer:rabbitmq": "node src/consumer-rabbitmq.js",
     "inventory-consumer": "node src/inventory-consumer.js",
     "notification-consumer": "node src/notification-consumer.js",
-    "analytics-consumer": "node src/analytics-consumer.js"
+    "analytics-consumer": "node src/analytics-consumer.js",
+    "bench:kafka": "node src/kafka-throughput-test.js",
+    "bench:rabbitmq": "node src/rabbitmq-throughput-test.js"
   },
   "keywords": [],
   "author": "",
